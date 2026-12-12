@@ -4,56 +4,78 @@ import { useEffect, useState } from 'react';
 
 const STACKS = [
   {
+    label: 'Vulpi desktop',
+    lines: [
+      {
+        prefix: '$',
+        text: ' create-vlang-app my-desktop --template vulpi --addons vulpi-react',
+        color: 'text-foreground',
+      },
+      { prefix: '✔', text: ' Template   vulpi (Vulpi v0.14.0)', color: 'text-emerald-700 dark:text-emerald-400' },
+      {
+        prefix: '✔',
+        text: ' Preset     vulpi-react (React 19 + Vite + TS)',
+        color: 'text-emerald-700 dark:text-emerald-400',
+      },
+      { prefix: '✔', text: ' Capability deny-by-default IPC manifest ready', color: 'text-muted-foreground' },
+      { prefix: '✔', text: ' Ready. cd my-desktop && v install && v run .', color: 'text-primary font-medium' },
+    ],
+  },
+  {
     label: 'Web server',
     lines: [
-      { prefix: '$', text: ' create-vlang-app my-api', color: 'text-foreground' },
-      { prefix: '✔', text: ' Template   web-server', color: 'text-green-400' },
-      { prefix: '✔', text: ' Extensions github-setup · v-docker', color: 'text-green-400' },
+      { prefix: '$', text: ' create-vlang-app my-api --template web-server', color: 'text-foreground' },
+      { prefix: '✔', text: ' Template   web-server (veb)', color: 'text-emerald-700 dark:text-emerald-400' },
+      { prefix: '✔', text: ' Extensions github-setup · v-docker', color: 'text-emerald-700 dark:text-emerald-400' },
       { prefix: '✔', text: ' Running v install...', color: 'text-muted-foreground' },
-      { prefix: '✔', text: ' Ready. cd my-api && v run .', color: 'text-primary' },
+      { prefix: '✔', text: ' Ready. cd my-api && v run .', color: 'text-primary font-medium' },
     ],
   },
   {
     label: 'CLI tool',
     lines: [
-      { prefix: '$', text: ' create-vlang-app my-cli', color: 'text-foreground' },
-      { prefix: '✔', text: ' Template   cli-app', color: 'text-green-400' },
-      { prefix: '✔', text: ' Extensions github-setup · v-fmt-vet', color: 'text-green-400' },
+      { prefix: '$', text: ' create-vlang-app my-cli --template cli-app', color: 'text-foreground' },
+      { prefix: '✔', text: ' Template   cli-app', color: 'text-emerald-700 dark:text-emerald-400' },
+      { prefix: '✔', text: ' Extensions github-setup · v-fmt-vet', color: 'text-emerald-700 dark:text-emerald-400' },
       { prefix: '✔', text: ' Running v install...', color: 'text-muted-foreground' },
-      { prefix: '✔', text: ' Ready. cd my-cli && v run . --help', color: 'text-primary' },
+      { prefix: '✔', text: ' Ready. cd my-cli && v run . --help', color: 'text-primary font-medium' },
     ],
   },
   {
-    label: 'Library module',
+    label: 'Scientific',
     lines: [
-      { prefix: '$', text: ' create-vlang-app my-lib', color: 'text-foreground' },
-      { prefix: '✔', text: ' Template   library-starter', color: 'text-green-400' },
-      { prefix: '✔', text: ' Extensions github-setup', color: 'text-green-400' },
+      { prefix: '$', text: ' create-vlang-app my-lab --template vsl-starter', color: 'text-foreground' },
+      {
+        prefix: '✔',
+        text: ' Template   vsl-starter (vlang-science/vsl)',
+        color: 'text-emerald-700 dark:text-emerald-400',
+      },
+      { prefix: '✔', text: ' Extensions vsl-plotting · github-setup', color: 'text-emerald-700 dark:text-emerald-400' },
       { prefix: '✔', text: ' Running v install...', color: 'text-muted-foreground' },
-      { prefix: '✔', text: ' Ready. cd my-lib && v test', color: 'text-primary' },
+      { prefix: '✔', text: ' Ready. cd my-lab && v test .', color: 'text-primary font-medium' },
     ],
   },
 ];
 
 export function AnimatedTerminal() {
   const [stackIdx, setStackIdx] = useState(0);
-  const [visibleLines, setVisibleLines] = useState(0);
+  const [visibleLines, setVisibleLines] = useState(1);
   const [cursorVisible, setCursorVisible] = useState(true);
 
   useEffect(() => {
     const stack = STACKS[stackIdx];
-    setVisibleLines(0);
+    setVisibleLines(1);
 
     const lineTimers: ReturnType<typeof setTimeout>[] = [];
-    stack.lines.forEach((_, i) => {
-      lineTimers.push(setTimeout(() => setVisibleLines(i + 1), i * 420 + 200));
+    stack.lines.slice(1).forEach((_, i) => {
+      lineTimers.push(setTimeout(() => setVisibleLines(i + 2), (i + 1) * 400 + 180));
     });
 
     const cycleTimer = setTimeout(
       () => {
         setStackIdx((prev) => (prev + 1) % STACKS.length);
       },
-      stack.lines.length * 420 + 2800,
+      stack.lines.length * 400 + 2800,
     );
 
     return () => {
@@ -70,30 +92,32 @@ export function AnimatedTerminal() {
   const stack = STACKS[stackIdx];
 
   return (
-    <div className="relative w-full max-w-lg rounded-xl border border-border/60 bg-card/80 backdrop-blur-sm overflow-hidden elevation-md font-mono text-sm">
-      <div className="flex items-center gap-1.5 px-4 py-3 border-b border-border/50 bg-muted/40">
-        <span className="h-3 w-3 rounded-full bg-red-400/80" />
-        <span className="h-3 w-3 rounded-full bg-yellow-400/80" />
-        <span className="h-3 w-3 rounded-full bg-green-400/80" />
-        <span className="ml-2 text-xs text-muted-foreground">{stack.label}</span>
-        <div className="ml-auto flex gap-1">
-          {STACKS.map((_, i) => (
-            <span
-              key={i}
-              className={`h-1.5 w-1.5 rounded-full transition-colors ${i === stackIdx ? 'bg-primary' : 'bg-muted-foreground/30'}`}
-            />
+    <div className="relative w-full max-w-xl rounded-xl border border-border bg-card/95 backdrop-blur-sm overflow-hidden elevation-md font-mono text-xs sm:text-sm">
+      <div className="flex items-center gap-1.5 px-4 py-3 border-b border-border bg-muted/60">
+        <span className="h-3 w-3 rounded-full bg-rose-500/80" />
+        <span className="h-3 w-3 rounded-full bg-amber-400/85" />
+        <span className="h-3 w-3 rounded-full bg-emerald-500/80" />
+        <span className="ml-2 text-xs font-medium text-foreground/80">{stack.label}</span>
+        <div className="ml-auto flex gap-0.5">
+          {STACKS.map((s, i) => (
+            <button
+              key={s.label}
+              type="button"
+              onClick={() => setStackIdx(i)}
+              aria-label={`Preview ${s.label} scaffold`}
+              className="h-6 w-6 flex items-center justify-center rounded-full hover:bg-muted-foreground/15 transition-colors"
+            >
+              <span
+                className={`h-2 w-2 rounded-full transition-colors ${i === stackIdx ? 'bg-primary' : 'bg-muted-foreground/40'}`}
+              />
+            </button>
           ))}
         </div>
       </div>
-      <div className="px-4 py-4 min-h-[140px] space-y-1.5">
+      <div className="px-4 py-4 min-h-[160px] space-y-1.5 overflow-x-auto">
         {stack.lines.slice(0, visibleLines).map((line, i) => (
-          <div
-            key={`${stackIdx}-${i}`}
-            className="flex items-start gap-2 animate-in fade-in-0 slide-in-from-bottom-1 duration-200"
-          >
-            <span className={`shrink-0 font-bold ${i === 0 ? 'text-muted-foreground' : line.color}`}>
-              {line.prefix}
-            </span>
+          <div key={`${stackIdx}-${i}`} className="flex items-start gap-2">
+            <span className={`shrink-0 font-bold ${i === 0 ? 'text-primary' : line.color}`}>{line.prefix}</span>
             <span className={line.color}>{line.text}</span>
           </div>
         ))}

@@ -7,26 +7,25 @@ import type { Extension } from '@/lib/schemas';
 
 interface ExtensionCardProps {
   extension: Extension;
-  templateSlug?: string; // Optional template slug for context-aware linking
+  templateSlug?: string;
 }
 
 export function ExtensionCard({ extension, templateSlug }: ExtensionCardProps) {
-  // Determine the link based on context
   const href = templateSlug
     ? `/templates/${templateSlug}/extensions/${extension.slug}`
     : `/extensions/${extension.slug}`;
 
   return (
-    <Link href={href}>
-      <Card className="flex flex-col h-full overflow-hidden border-primary/10 transition-all duration-300 hover:shadow-md hover:shadow-violet-500/10 hover:-translate-y-2 cursor-pointer group gradient-border-subtle hover-raise bg-card/70 backdrop-blur-sm">
+    <Link href={href} className="block h-full">
+      <Card className="flex flex-col h-full overflow-hidden border-border transition-all duration-300 hover:shadow-md hover:shadow-primary/10 hover:-translate-y-1.5 cursor-pointer group gradient-border-subtle hover-raise bg-card/90 backdrop-blur-sm">
         <CardHeader className="pb-2">
           <div className="flex items-center gap-2 mb-2">
-            <div className="h-10 w-10 rounded-md bg-gradient-to-br from-cyan-500/20 to-violet-500/20 flex items-center justify-center group-hover:from-cyan-500/40 group-hover:to-violet-500/40 transition-all duration-300">
-              <Puzzle className="h-5 w-5 text-cyan-500 dark:text-teal-400" />
+            <div className="h-10 w-10 rounded-md bg-gradient-to-br from-sky-500/15 to-primary/15 flex items-center justify-center group-hover:from-sky-500/25 group-hover:to-primary/25 transition-all duration-300">
+              <Puzzle className="h-5 w-5 text-sky-700 dark:text-sky-400" />
             </div>
             <div className="text-xs font-medium text-muted-foreground">{extension.category}</div>
           </div>
-          <CardTitle className="text-xl leading-snug group-hover:text-transparent group-hover:bg-clip-text group-hover:bg-gradient-to-r group-hover:from-cyan-500 group-hover:to-violet-500 transition-all duration-300">
+          <CardTitle className="text-xl leading-snug group-hover:text-primary transition-colors duration-200">
             {extension.name}
           </CardTitle>
           <CardDescription className="line-clamp-3">{extension.description}</CardDescription>
@@ -34,7 +33,7 @@ export function ExtensionCard({ extension, templateSlug }: ExtensionCardProps) {
             {(Array.isArray(extension.type) ? extension.type : [extension.type]).map((t) => (
               <span
                 key={t}
-                className="text-[10px] rounded border border-border/60 px-1.5 py-0.5 text-muted-foreground font-mono"
+                className="text-[11px] rounded border border-border px-1.5 py-0.5 text-muted-foreground font-mono"
               >
                 {t}
               </span>
@@ -47,7 +46,7 @@ export function ExtensionCard({ extension, templateSlug }: ExtensionCardProps) {
               <Badge
                 key={label}
                 variant="secondary"
-                className="text-xs bg-secondary/50 backdrop-blur-sm transition-all duration-300 hover:bg-cyan-500/20"
+                className="text-xs bg-secondary/70 transition-colors duration-200 hover:bg-sky-500/15"
               >
                 {label}
               </Badge>

@@ -2,6 +2,7 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
+import { Fragment } from 'react';
 
 import {
   Breadcrumb,
@@ -21,6 +22,7 @@ const segmentLabels: Record<string, string> = {
   contributing: 'Contributing',
   advanced: 'Advanced',
   usage: 'Usage',
+  installation: 'Installation',
 };
 
 export function DocsBreadcrumb() {
@@ -42,16 +44,18 @@ export function DocsBreadcrumb() {
     <Breadcrumb className="mb-6">
       <BreadcrumbList>
         {crumbs.map((crumb) => (
-          <BreadcrumbItem key={crumb.href}>
-            {crumb.isLast ? (
-              <BreadcrumbPage>{crumb.label}</BreadcrumbPage>
-            ) : (
-              <BreadcrumbLink asChild>
-                <Link href={crumb.href}>{crumb.label}</Link>
-              </BreadcrumbLink>
-            )}
+          <Fragment key={crumb.href}>
+            <BreadcrumbItem>
+              {crumb.isLast ? (
+                <BreadcrumbPage>{crumb.label}</BreadcrumbPage>
+              ) : (
+                <BreadcrumbLink asChild>
+                  <Link href={crumb.href}>{crumb.label}</Link>
+                </BreadcrumbLink>
+              )}
+            </BreadcrumbItem>
             {!crumb.isLast && <BreadcrumbSeparator />}
-          </BreadcrumbItem>
+          </Fragment>
         ))}
       </BreadcrumbList>
     </Breadcrumb>

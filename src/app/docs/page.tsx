@@ -36,31 +36,35 @@ export default function DocsPage() {
               that help developers quickly bootstrap projects with best practices and optimal configurations.
             </p>
 
-            <Card className="bg-gradient-to-r from-violet-500/10 via-violet-400/10 to-cyan-500/10 border-violet-500/20 hover:border-violet-500/40 transition-colors">
+            <Card className="bg-gradient-to-r from-primary/10 via-sky-500/10 to-amber-500/10 border-primary/20 hover:border-primary/40 transition-colors">
               <CardHeader>
                 <CardTitle className="flex items-center gap-2">
-                  <Sparkles className="h-5 w-5 text-yellow-400" />
-                  New: Built-in Agents.md Guidance
+                  <Sparkles className="h-5 w-5 text-amber-500" />
+                  Built-in AGENTS.md Guidance &amp; Vulpi v0.14.0
                 </CardTitle>
-                <CardDescription>Every template now ships with an AGENTS.md file for AI assistants</CardDescription>
+                <CardDescription>
+                  Every template ships with an AGENTS.md contract, and Vulpi v0.14.0 powers cross-platform V desktop
+                  apps
+                </CardDescription>
               </CardHeader>
               <CardContent>
                 <p className="mb-4">
-                  All generated projects now include a curated <code>AGENTS.md</code> file (powered by{' '}
+                  All generated projects include a curated <code>AGENTS.md</code> file (powered by{' '}
                   <a className="underline" href="https://agents.md" target="_blank" rel="noreferrer">
                     agents.md
                   </a>
-                  ) that scopes how AI coding assistants (Cursor, GitHub Copilot Chat, PR bots) should interact with the
-                  repository. This keeps human documentation clean while giving AI precise operating guidelines.
+                  ) that scopes how AI coding assistants interact with the repository while keeping human docs clean.
                 </p>
                 <div className="flex flex-col gap-2 sm:flex-row">
-                  <Button
-                    variant="outline"
-                    className="bg-white/5 hover:bg-white/10 border-violet-500/20 hover:border-violet-500/40"
-                    asChild
-                  >
+                  <Button variant="outline" asChild>
                     <Link href="/docs/agents-md" className="group">
                       Learn About AGENTS.md
+                      <ArrowRight className="ml-2 h-4 w-4 group-hover:translate-x-1 transition-transform" />
+                    </Link>
+                  </Button>
+                  <Button variant="outline" asChild>
+                    <Link href="/templates/vulpi" className="group">
+                      Explore Vulpi Desktop
                       <ArrowRight className="ml-2 h-4 w-4 group-hover:translate-x-1 transition-transform" />
                     </Link>
                   </Button>
@@ -298,11 +302,11 @@ export default function DocsPage() {
             <h2 className="text-2xl font-bold tracking-tight">Available Templates</h2>
             <p>create-vlang-app offers a variety of templates for different types of applications:</p>
 
-            <div className="rounded-lg border bg-muted/40 p-6 flex items-center justify-between">
+            <div className="rounded-lg border bg-muted/40 p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               <div>
-                <p className="font-semibold">Wave-1 V templates</p>
+                <p className="font-semibold">V templates — Vulpi desktop, web, CLI, library &amp; scientific</p>
                 <p className="text-sm text-muted-foreground mt-1">
-                  Web servers, CLIs, libraries, and systems apps from cva-templates.
+                  8 curated starters and 19 composable addons in cva-templates.
                 </p>
               </div>
               <Button asChild>

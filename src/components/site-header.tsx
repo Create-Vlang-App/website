@@ -4,6 +4,7 @@ import { Gauge, Github, Menu, Package, Search } from 'lucide-react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useEffect, useState } from 'react';
+import { BrandLogo } from '@/components/brand-logo';
 import { CommunityLogo } from '@/components/community-logo';
 import { usePerformanceMode } from '@/components/performance-provider';
 import { ThemeToggle } from '@/components/theme-toggle';
@@ -43,53 +44,26 @@ export function SiteHeader({ onOpenCommand }: { onOpenCommand?: () => void }) {
   return (
     <header
       className={cn(
-        'sticky top-0 z-50 w-full transition-colors backdrop-blur supports-[backdrop-filter]:bg-background/60',
+        'sticky top-0 z-50 w-full transition-colors backdrop-blur supports-[backdrop-filter]:bg-background/75',
         scrolled
-          ? 'bg-background/85 shadow-sm border-b border-primary/10'
-          : 'bg-background/40 border-b border-transparent',
+          ? 'bg-background/90 shadow-sm border-b border-border/80'
+          : 'bg-background/60 border-b border-transparent',
       )}
     >
       <div className="container flex h-16 items-center gap-2 sm:gap-4">
-        <Link href="/" className="flex min-w-0 items-center gap-2.5 group" aria-label="Create Vlang App home">
-          <svg
-            width="36"
-            height="36"
-            viewBox="0 0 36 36"
-            fill="none"
-            xmlns="http://www.w3.org/2000/svg"
-            aria-hidden="true"
-            className="shrink-0"
-          >
-            <defs>
-              <linearGradient id="logoGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" stopColor="#a78bfa" />
-                <stop offset="55%" stopColor="#8b5cf6" />
-                <stop offset="100%" stopColor="#06b6d4" />
-              </linearGradient>
-            </defs>
-            {/* Center node */}
-            <circle cx="18" cy="18" r="5" fill="url(#logoGrad)" />
-            {/* Top-left node */}
-            <circle cx="7" cy="9" r="3.5" fill="#a78bfa" fillOpacity="0.85" />
-            {/* Top-right node */}
-            <circle cx="29" cy="9" r="3.5" fill="#06b6d4" fillOpacity="0.85" />
-            {/* Bottom node */}
-            <circle cx="18" cy="30" r="3.5" fill="#06b6d4" fillOpacity="0.7" />
-            {/* Edges */}
-            <line x1="9.5" y1="11" x2="14.5" y2="15" stroke="#a78bfa" strokeOpacity="0.5" strokeWidth="1.5" />
-            <line x1="26.5" y1="11" x2="21.5" y2="15" stroke="#06b6d4" strokeOpacity="0.5" strokeWidth="1.5" />
-            <line x1="18" y1="23" x2="18" y2="26.5" stroke="#06b6d4" strokeOpacity="0.5" strokeWidth="1.5" />
-          </svg>
+        <Link href="/" className="flex min-w-0 items-center gap-2.5 group">
+          <BrandLogo size={36} priority />
+          <span className="sr-only sm:hidden">create-vlang-app</span>
           <div className="hidden min-w-0 flex-col sm:flex">
             <span className="font-display text-sm font-semibold leading-tight tracking-tight truncate">
               create-vlang-app
             </span>
-            <span className="text-[10px] text-muted-foreground leading-tight hidden md:block">
-              one command · any stack
+            <span aria-hidden="true" className="text-[11px] text-muted-foreground leading-tight hidden md:block">
+              one command · any V stack
             </span>
           </div>
         </Link>
-        <nav className="ml-auto hidden md:flex items-center gap-1">
+        <nav className="ml-auto hidden md:flex items-center gap-1" aria-label="Primary navigation">
           {navItems.map((item) => {
             const active = pathname === item.href || pathname.startsWith(item.href + '/');
             return (
@@ -98,12 +72,12 @@ export function SiteHeader({ onOpenCommand }: { onOpenCommand?: () => void }) {
                 href={item.href}
                 className={cn(
                   'relative px-3 py-2 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground',
-                  active && 'text-foreground',
+                  active && 'text-foreground font-semibold',
                 )}
               >
                 <span>{item.label}</span>
                 {active && (
-                  <span className="absolute left-1/2 -bottom-px h-1 w-1 -translate-x-1/2 rounded-full bg-primary animate-pulse" />
+                  <span className="absolute left-1/2 -bottom-px h-1 w-4 -translate-x-1/2 rounded-full bg-primary" />
                 )}
               </Link>
             );
@@ -111,12 +85,12 @@ export function SiteHeader({ onOpenCommand }: { onOpenCommand?: () => void }) {
         </nav>
         <Button
           size="sm"
-          className="hidden lg:inline-flex bg-gradient-to-r from-primary to-[hsl(var(--brand-teal))] text-white border-0 hover:opacity-90 transition-opacity glow text-xs font-medium"
+          className="hidden lg:inline-flex bg-gradient-to-r from-[#2E5E9E] to-[#0284C7] text-white border-0 hover:opacity-95 transition-opacity glow text-xs font-medium"
           asChild
         >
           <Link href="/templates">Get started</Link>
         </Button>
-        <div className="ml-auto flex items-center gap-0.5 sm:gap-1 md:gap-2 lg:ml-0">
+        <div className="ml-auto flex items-center gap-0.5 sm:gap-1 md:gap-1.5 lg:ml-0">
           <Button
             variant={performanceMode ? 'secondary' : 'ghost'}
             size="icon"
@@ -136,21 +110,31 @@ export function SiteHeader({ onOpenCommand }: { onOpenCommand?: () => void }) {
             <Search className="h-5 w-5" />
           </Button>
           <ThemeToggle />
-          <Link href="https://github.com/Create-Vlang-App/create-vlang-app" target="_blank" aria-label="VPM module">
-            <Button variant="ghost" size="icon" className="hidden sm:inline-flex">
+          <Button variant="ghost" size="icon" className="hidden sm:inline-flex" asChild>
+            <Link
+              href="https://github.com/Create-Vlang-App/create-vlang-app"
+              target="_blank"
+              rel="noreferrer"
+              aria-label="create-vlang-app CLI repository"
+            >
               <Package className="h-5 w-5" />
-            </Button>
-          </Link>
-          <Link href={DISCORD_INVITE_URL} target="_blank" rel="noreferrer" aria-label="Discord Community">
-            <Button variant="ghost" size="icon" className="hidden sm:inline-flex">
-              <CommunityLogo size={20} className="rounded" />
-            </Button>
-          </Link>
-          <Link href="https://github.com/Create-Vlang-App" target="_blank" aria-label="GitHub">
-            <Button variant="ghost" size="icon">
+            </Link>
+          </Button>
+          <Button variant="ghost" size="icon" className="hidden sm:inline-flex" asChild>
+            <Link href={DISCORD_INVITE_URL} target="_blank" rel="noreferrer" aria-label="Discord Community">
+              <CommunityLogo size={20} priority className="rounded" />
+            </Link>
+          </Button>
+          <Button variant="ghost" size="icon" asChild>
+            <Link
+              href="https://github.com/Create-Vlang-App"
+              target="_blank"
+              rel="noreferrer"
+              aria-label="Create Vlang App on GitHub"
+            >
               <Github className="h-5 w-5" />
-            </Button>
-          </Link>
+            </Link>
+          </Button>
           <Button variant="outline" size="icon" className="md:hidden" aria-label="Search" onClick={onOpenCommand}>
             <Search className="h-4 w-4" />
           </Button>
@@ -164,7 +148,7 @@ export function SiteHeader({ onOpenCommand }: { onOpenCommand?: () => void }) {
               <SheetHeader>
                 <SheetTitle>Navigate</SheetTitle>
               </SheetHeader>
-              <nav className="mt-6 flex flex-col gap-1">
+              <nav className="mt-6 flex flex-col gap-1" aria-label="Mobile navigation">
                 {navItems.map((item) => {
                   const active = pathname === item.href || pathname.startsWith(item.href + '/');
                   return (
@@ -180,6 +164,12 @@ export function SiteHeader({ onOpenCommand }: { onOpenCommand?: () => void }) {
                     </Link>
                   );
                 })}
+                <Link
+                  href="/templates/vulpi"
+                  className="rounded-md px-3 py-3 text-base font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
+                >
+                  Vulpi Desktop
+                </Link>
               </nav>
             </SheetContent>
           </Sheet>

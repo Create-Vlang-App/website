@@ -68,6 +68,7 @@ export function TemplatesPageClient() {
   }, [categoryParam, selectedCategory, searchQuery, templates, categories]);
 
   const handleCategoryChange = (value: string) => {
+    setSelectedCategory(value === 'all' ? '' : value);
     const params = new URLSearchParams(searchParams.toString());
     if (value === 'all') params.delete('category');
     else params.set('category', value);
@@ -86,12 +87,7 @@ export function TemplatesPageClient() {
     <div className="flex min-h-screen flex-col">
       <div className="flex-1">
         <AnnouncementBanner
-          message={
-            <>
-              Built-in AGENTS.md contract for AI assistance!
-              <Link href="/docs/agents-md" className="ml-1 inline-flex" />
-            </>
-          }
+          message={<>Every generated starter ships with a built-in AGENTS.md contract for AI coding assistants.</>}
           ctaHref="/docs/agents-md"
           ctaLabel="Learn more"
         />
@@ -151,11 +147,14 @@ export function TemplatesPageClient() {
                   />
                 </div>
                 <div className="flex gap-2">
-                  <Select defaultValue={categoryParam || 'all'} onValueChange={handleCategoryChange}>
-                    <SelectTrigger className="w-[180px] bg-background/50 backdrop-blur-sm border-primary/20 focus:border-primary/40 transition-all duration-300">
+                  <Select value={selectedCategory || 'all'} onValueChange={handleCategoryChange}>
+                    <SelectTrigger
+                      aria-label="Filter templates by category"
+                      className="w-[180px] bg-background/50 backdrop-blur-sm border-primary/20 focus:border-primary/40 transition-all duration-300"
+                    >
                       <SelectValue placeholder="Category" />
                     </SelectTrigger>
-                    <SelectContent className="bg-background/80 backdrop-blur-sm border-primary/20">
+                    <SelectContent className="bg-background/95 backdrop-blur-sm border-primary/20">
                       <SelectItem value="all">All Categories</SelectItem>
                       {categories.map((category) => (
                         <SelectItem key={category.slug} value={category.slug}>
@@ -167,10 +166,16 @@ export function TemplatesPageClient() {
                   <Button
                     variant="outline"
                     size="icon"
+                    aria-label="Reset template filters"
+                    onClick={() => {
+                      setSelectedCategory('');
+                      setSearchQuery('');
+                      router.replace('/templates');
+                    }}
                     className="bg-background/50 backdrop-blur-sm border-primary/20 hover:bg-background/70 transition-all duration-300"
                   >
                     <Filter className="h-4 w-4" />
-                    <span className="sr-only">Filter</span>
+                    <span className="sr-only">Reset filters</span>
                   </Button>
                 </div>
               </div>

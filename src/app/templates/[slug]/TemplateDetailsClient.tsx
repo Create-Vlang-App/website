@@ -1,5 +1,5 @@
 'use client';
-import { ArrowLeft, ArrowRight, Check, Code, Github, Package, Puzzle, Server } from 'lucide-react';
+import { AppWindow, ArrowLeft, ArrowRight, Check, Code, Github, Package, Puzzle, Server } from 'lucide-react';
 import Link from 'next/link';
 import React from 'react';
 import { AnimatedGradient } from '@/components/animated-gradient';
@@ -16,20 +16,19 @@ import type { Extension, Template } from '@/lib/schemas';
 
 function getTemplateIcon(type: string) {
   switch (type) {
+    case 'vulpi':
+      return <AppWindow className="h-6 w-6 text-primary" />;
     case 'web-server':
       return <Server className="h-6 w-6 text-primary" />;
     case 'cli-app':
       return <Code className="h-6 w-6 text-primary" />;
     case 'library-starter':
-      return <Package className="h-6 w-6 text-primary" />;
     case 'systems-app':
-      return <Package className="h-6 w-6 text-primary" />;
-    case 'vsl-starter':
-      return <Code className="h-6 w-6 text-primary" />;
-    case 'vtl-starter':
-      return <Code className="h-6 w-6 text-primary" />;
     case 'rxv-starter':
       return <Package className="h-6 w-6 text-primary" />;
+    case 'vsl-starter':
+    case 'vtl-starter':
+      return <Code className="h-6 w-6 text-primary" />;
     default:
       return <Package className="h-6 w-6 text-primary" />;
   }
@@ -41,30 +40,47 @@ export interface TemplateDetailsClientProps {
 }
 
 export function TemplateDetailsClient({ template, compatibleExtensions }: TemplateDetailsClientProps) {
+  const isVulpi = template.slug === 'vulpi';
+  const benefits = isVulpi
+    ? [
+        'Pinned to Vulpi v0.14.0 in v.mod with dynamic app naming',
+        'Native OS webviews: Linux WebKitGTK 4.1, macOS WKWebView, Windows WebView2',
+        'Deny-by-default vulpi.config.json capability manifest and typed IPC',
+        'Headless runtime.MockBackend tests plus v fmt and v vet support',
+        'Composable presets: vulpi-vite-ts, vulpi-react, vulpi-vue, vulpi-svelte, vulpi-storage-fs',
+      ]
+    : [
+        'Pre-configured V project with v.mod',
+        'v fmt, v vet, and v test out of the box',
+        'Top-level feature modules and docs/',
+        'AGENTS.md for AI assistant guardrails',
+        'Extension-ready overlays for Docker, CI, and databases',
+      ];
+
   return (
     <>
-      <section className="w-full py-12 md:py-24 lg:py-32 bg-gradient-to-b from-background to-background/80 relative overflow-hidden">
-        <div className="absolute inset-0 z-0 opacity-50">
+      <section className="w-full py-12 md:py-24 lg:py-28 bg-gradient-to-b from-background to-background/80 relative overflow-hidden">
+        <div className="absolute inset-0 z-0 opacity-45">
           <AnimatedGradient />
         </div>
         <div className="container px-4 md:px-6 relative z-10">
           <div className="mb-8 fade-in-up">
-            <Link href="/templates">
-              <Button variant="ghost" className="pl-0 hover:bg-background/20 transition-all duration-300">
+            <Button variant="ghost" className="pl-0 hover:bg-background/20 transition-all duration-300" asChild>
+              <Link href="/templates">
                 <ArrowLeft className="mr-2 h-4 w-4" />
                 Back to Templates
-              </Button>
-            </Link>
+              </Link>
+            </Button>
           </div>
 
           <div className="grid gap-8 lg:grid-cols-[2fr_1fr]">
             <div className="fade-in-up-delay-1">
               <div className="flex items-center gap-4 mb-6">
-                <div className="h-16 w-16 rounded-lg bg-gradient-to-br from-primary/20 to-cyan-500/20 flex items-center justify-center floating">
+                <div className="h-16 w-16 rounded-lg bg-gradient-to-br from-primary/15 to-sky-500/20 flex items-center justify-center floating">
                   {getTemplateIcon(template.type)}
                 </div>
                 <div>
-                  <h1 className="text-3xl font-bold tracking-tighter sm:text-4xl md:text-5xl bg-clip-text text-transparent bg-gradient-to-r from-primary to-cyan-500 animate-gradient-text glow-text">
+                  <h1 className="text-3xl font-bold tracking-tighter sm:text-4xl md:text-5xl text-gradient-primary">
                     {template.name}
                   </h1>
                   <p className="text-muted-foreground">{template.category}</p>
@@ -78,7 +94,7 @@ export function TemplateDetailsClient({ template, compatibleExtensions }: Templa
                   <Badge
                     key={label}
                     variant="secondary"
-                    className="bg-secondary/50 backdrop-blur-sm transition-all duration-300 hover:bg-primary/20"
+                    className="bg-secondary/70 transition-colors duration-200 hover:bg-primary/15"
                   >
                     {label}
                   </Badge>
@@ -86,78 +102,50 @@ export function TemplateDetailsClient({ template, compatibleExtensions }: Templa
               </div>
 
               <Tabs defaultValue="overview" className="fade-in-up-delay-2">
-                <TabsList className="mb-4 bg-background/50 backdrop-blur-sm">
-                  <TabsTrigger
-                    value="overview"
-                    className="data-[state=active]:bg-primary/20 transition-all duration-300"
-                  >
-                    Overview
-                  </TabsTrigger>
-                  <TabsTrigger value="usage" className="data-[state=active]:bg-primary/20 transition-all duration-300">
-                    Usage
-                  </TabsTrigger>
-                  <TabsTrigger
-                    value="features"
-                    className="data-[state=active]:bg-primary/20 transition-all duration-300"
-                  >
-                    Features
-                  </TabsTrigger>
+                <TabsList className="mb-4 bg-muted/60">
+                  <TabsTrigger value="overview">Overview</TabsTrigger>
+                  <TabsTrigger value="usage">Usage</TabsTrigger>
+                  <TabsTrigger value="features">Features</TabsTrigger>
                 </TabsList>
                 <TabsContent value="overview" className="space-y-4">
                   <div className="prose prose-gray dark:prose-invert max-w-none">
-                    <h3 className="text-transparent bg-clip-text bg-gradient-to-r from-primary to-cyan-500">
-                      About this template
-                    </h3>
+                    <h3 className="text-gradient-primary">About this template</h3>
                     <p>
-                      This template provides a solid foundation for building {template.type} applications. It comes with
-                      all the essential tools and configurations to help you get started quickly.
+                      This template provides a solid foundation for building {template.type} applications in V. It ships
+                      with structured modules, tests, and tooling so you can start shipping right away.
                     </p>
-                    <p>
-                      The {template.name} template is designed to help developers jumpstart their projects with best
-                      practices, modern tooling, and a well-structured codebase.
-                    </p>
-                    <h3 className="text-transparent bg-clip-text bg-gradient-to-r from-primary to-cyan-500">
-                      Key Benefits
-                    </h3>
+                    <h3 className="text-gradient-primary">Key Benefits</h3>
                     <ul>
-                      <li>Pre-configured V project with v.mod</li>
-                      <li>v fmt, v vet, and v test out of the box</li>
-                      <li>Top-level feature modules and docs/</li>
-                      <li>AGENTS.md for AI assistant guardrails</li>
-                      <li>Extension-ready overlays for Docker, CI, and databases</li>
+                      {benefits.map((b) => (
+                        <li key={b}>{b}</li>
+                      ))}
                     </ul>
                   </div>
                 </TabsContent>
                 <TabsContent value="usage" className="space-y-4">
                   <div className="prose prose-gray dark:prose-invert max-w-none">
-                    <h3 className="text-transparent bg-clip-text bg-gradient-to-r from-primary to-cyan-500">
-                      Getting Started
-                    </h3>
-                    <p>To use this template, run the following command:</p>
-                    <div className="bg-muted rounded-md p-4 font-mono text-sm overflow-x-auto shimmer">
-                      <p>create-vlang-app --template {template.slug}</p>
+                    <h3 className="text-gradient-primary">Getting Started</h3>
+                    <p>To scaffold with this template, run:</p>
+                    <div className="bg-muted rounded-md p-4 font-mono text-sm overflow-x-auto">
+                      <p>create-vlang-app my-app --template {template.slug}</p>
                     </div>
-                    <h3 className="text-transparent bg-clip-text bg-gradient-to-r from-primary to-cyan-500">
-                      With Extensions
-                    </h3>
-                    <p>You can also add extensions to enhance your template:</p>
-                    <div className="bg-muted rounded-md p-4 font-mono text-sm overflow-x-auto shimmer">
+                    <h3 className="text-gradient-primary">With Extensions</h3>
+                    <p>Layer compatible extensions during generation:</p>
+                    <div className="bg-muted rounded-md p-4 font-mono text-sm overflow-x-auto">
                       <p>
-                        create-vlang-app --template {template.slug} --addons{' '}
+                        create-vlang-app my-app --template {template.slug} --addons{' '}
                         {compatibleExtensions.length >= 2
                           ? `${compatibleExtensions[0].slug} ${compatibleExtensions[1].slug}`
                           : compatibleExtensions.length === 1
                             ? compatibleExtensions[0].slug
-                            : 'no-compatible-extensions-found'}
+                            : 'github-setup'}
                       </p>
                     </div>
                   </div>
                 </TabsContent>
                 <TabsContent value="features" className="space-y-4">
                   <div className="prose prose-gray dark:prose-invert max-w-none">
-                    <h3 className="text-transparent bg-clip-text bg-gradient-to-r from-primary to-cyan-500">
-                      Core Features
-                    </h3>
+                    <h3 className="text-gradient-primary">Core Features</h3>
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-4 not-prose mt-4">
                       {[
                         {
@@ -170,17 +158,21 @@ export function TemplateDetailsClient({ template, compatibleExtensions }: Templa
                         },
                         {
                           title: 'Testing setup',
-                          desc: 'v test harness and module-level smoke tests ready to extend.',
+                          desc: isVulpi
+                            ? 'Headless runtime.MockBackend lifecycle & capability tests ready to run.'
+                            : 'v test harness and module-level smoke tests ready to extend.',
                         },
                         {
                           title: 'Composable extensions',
-                          desc: 'Docker, setup-v CI, databases, and Dev Containers via --addons.',
+                          desc: isVulpi
+                            ? 'Add vulpi-vite-ts, vulpi-react, vulpi-vue, vulpi-svelte, or vulpi-storage-fs.'
+                            : 'Docker, setup-v CI, databases, and Dev Containers via --addons.',
                         },
                       ].map((f) => (
-                        <Card key={f.title} className="bg-background/50 backdrop-blur-sm border-primary/10">
+                        <Card key={f.title} className="bg-card/85 border-border">
                           <CardHeader className="pb-2">
                             <CardTitle className="text-lg flex items-center">
-                              <Check className="h-5 w-5 mr-2 text-green-500" />
+                              <Check className="h-5 w-5 mr-2 text-emerald-600 dark:text-emerald-400" />
                               {f.title}
                             </CardTitle>
                           </CardHeader>
@@ -195,34 +187,31 @@ export function TemplateDetailsClient({ template, compatibleExtensions }: Templa
               </Tabs>
             </div>
             <div className="space-y-6 fade-in-up-delay-3">
-              <Card className="backdrop-blur-sm bg-card/50 border-primary/10 gradient-border shimmer">
+              <Card className="backdrop-blur-sm bg-card/90 border-border gradient-border-subtle">
                 <CardHeader>
                   <CardTitle>Quick Start</CardTitle>
                   <CardDescription>Get up and running in seconds</CardDescription>
                 </CardHeader>
                 <CardContent>
                   <div className="bg-muted rounded-md p-4 font-mono text-sm overflow-x-auto mb-4">
-                    <p className="text-green-500">$ create-vlang-app \</p>
+                    <p className="text-primary font-semibold">$ create-vlang-app my-app \</p>
                     <p className="pl-4">--template {template.slug}</p>
                   </div>
                 </CardContent>
-                <CardFooter className="flex flex-col items-start gap-4">
+                <CardFooter className="flex flex-col items-start gap-3">
                   <CopyButton
-                    className="w-full bg-gradient-to-r from-primary to-cyan-500 hover:from-primary/90 hover:to-cyan-500/90 glow transition-all duration-300"
-                    command={`create-vlang-app --template ${template.slug}`}
+                    className="w-full bg-gradient-to-r from-[#2E5E9E] to-[#0284C7] hover:opacity-95 glow transition-all duration-300 text-white"
+                    command={`create-vlang-app my-app --template ${template.slug}`}
                   />
-                  <Link href={template.url} className="w-full" target="_blank" rel="noopener noreferrer">
-                    <Button
-                      variant="outline"
-                      className="w-full backdrop-blur-sm bg-background/30 border-primary/20 hover:bg-background/50 transition-all duration-300"
-                    >
+                  <Button variant="outline" className="w-full" asChild>
+                    <Link href={template.url} target="_blank" rel="noopener noreferrer">
                       <Github className="mr-2 h-4 w-4" />
                       View on GitHub
-                    </Button>
-                  </Link>
+                    </Link>
+                  </Button>
                 </CardFooter>
               </Card>
-              <Card className="backdrop-blur-sm bg-card/50 border-primary/10 gradient-border shimmer">
+              <Card className="backdrop-blur-sm bg-card/90 border-border gradient-border-subtle">
                 <CardHeader>
                   <CardTitle>Template Details</CardTitle>
                 </CardHeader>
@@ -248,18 +237,18 @@ export function TemplateDetailsClient({ template, compatibleExtensions }: Templa
         </div>
       </section>
 
-      <section className="w-full py-12 md:py-24 lg:py-32 bg-muted/40 relative overflow-hidden">
+      <section className="w-full py-12 md:py-24 lg:py-28 bg-muted/40 relative overflow-hidden">
         <div className="absolute inset-0 z-0">
           <ParticlesBackground particleCount={30} speed={0.3} />
         </div>
         <div className="container px-4 md:px-6 relative z-10">
           <div className="flex flex-col items-center justify-center space-y-4 text-center mb-12">
             <div className="space-y-2">
-              <h2 className="text-3xl font-bold tracking-tighter sm:text-5xl bg-clip-text text-transparent bg-gradient-to-r from-cyan-500 to-violet-500 animate-gradient-text glow-text">
+              <h2 className="text-3xl font-bold tracking-tighter sm:text-5xl text-gradient-primary">
                 Compatible Extensions
               </h2>
-              <p className="max-w-[900px] text-muted-foreground md:text-xl/relaxed lg:text-base/relaxed xl:text-xl/relaxed">
-                Enhance your {template.name} with these powerful extensions
+              <p className="max-w-[900px] text-muted-foreground md:text-xl/relaxed">
+                Enhance your {template.name} starter with compatible addons
               </p>
             </div>
           </div>
@@ -272,26 +261,17 @@ export function TemplateDetailsClient({ template, compatibleExtensions }: Templa
               ))}
             </div>
           ) : (
-            <div className="text-center py-12 bg-background/30 backdrop-blur-sm rounded-lg border border-primary/10">
+            <div className="text-center py-12 bg-card/60 backdrop-blur-sm rounded-lg border border-border">
               <Puzzle className="h-12 w-12 text-muted-foreground mx-auto mb-4 opacity-50" />
               <p className="text-muted-foreground">No compatible extensions found for this template.</p>
-              <Button
-                variant="outline"
-                className="mt-4 backdrop-blur-sm bg-background/30 border-primary/20 hover:bg-background/50 transition-all duration-300"
-                asChild
-              >
+              <Button variant="outline" className="mt-4" asChild>
                 <Link href="/extensions">Browse All Extensions</Link>
               </Button>
             </div>
           )}
           {compatibleExtensions.length > 0 && (
             <div className="flex justify-center mt-8">
-              <Button
-                variant="outline"
-                size="lg"
-                className="backdrop-blur-sm bg-background/30 border-primary/20 hover:bg-background/50 transition-all duration-300"
-                asChild
-              >
+              <Button variant="outline" size="lg" asChild>
                 <Link href="/extensions">
                   View All Extensions
                   <ArrowRight className="ml-2 h-4 w-4" />
@@ -303,17 +283,17 @@ export function TemplateDetailsClient({ template, compatibleExtensions }: Templa
       </section>
 
       {compatibleExtensions.length > 0 && (
-        <section className="w-full py-12 md:py-24 lg:py-32 relative overflow-hidden">
-          <div className="absolute inset-0 z-0 opacity-50">
+        <section className="w-full py-12 md:py-24 lg:py-28 relative overflow-hidden">
+          <div className="absolute inset-0 z-0 opacity-40">
             <AnimatedGradient />
           </div>
           <div className="container px-4 md:px-6 relative z-10">
             <div className="flex flex-col items-center justify-center space-y-4 text-center mb-12">
               <div className="space-y-2">
-                <h2 className="text-3xl font-bold tracking-tighter sm:text-5xl bg-clip-text text-transparent bg-gradient-to-r from-primary to-cyan-500 animate-gradient-text glow-text">
+                <h2 className="text-3xl font-bold tracking-tighter sm:text-5xl text-gradient-primary">
                   Recommended Combinations
                 </h2>
-                <p className="max-w-[900px] text-muted-foreground md:text-xl/relaxed lg:text-base/relaxed xl:text-xl/relaxed">
+                <p className="max-w-[900px] text-muted-foreground md:text-xl/relaxed">
                   Get started quickly with these popular template and extension combinations
                 </p>
               </div>
@@ -329,36 +309,22 @@ export function TemplateDetailsClient({ template, compatibleExtensions }: Templa
         </section>
       )}
 
-      <section className="w-full py-12 md:py-24 lg:py-32 relative overflow-hidden">
-        <div className="absolute inset-0 z-0 opacity-50">
-          <AnimatedGradient />
-        </div>
+      <section className="w-full py-12 md:py-24 lg:py-28 relative overflow-hidden">
         <div className="container px-4 md:px-6 relative z-10">
           <div className="flex flex-col items-center justify-center space-y-4 text-center">
             <div className="space-y-2">
-              <h2 className="text-3xl font-bold tracking-tighter sm:text-5xl bg-clip-text text-transparent bg-gradient-to-r from-primary to-cyan-500 animate-gradient-text glow-text">
-                Ready to Build?
-              </h2>
-              <p className="max-w-[900px] text-muted-foreground md:text-xl/relaxed lg:text-base/relaxed xl:text-xl/relaxed">
+              <h2 className="text-3xl font-bold tracking-tighter sm:text-5xl text-gradient-primary">Ready to Build?</h2>
+              <p className="max-w-[900px] text-muted-foreground md:text-xl/relaxed">
                 Start creating your V app with this template
               </p>
             </div>
             <div className="flex flex-col gap-2 min-[400px]:flex-row">
-              <Button
+              <CopyButton
+                command={`create-vlang-app my-app --template ${template.slug}`}
                 size="lg"
-                className="bg-gradient-to-r from-primary to-cyan-500 hover:from-primary/90 hover:to-cyan-500/90 glow transition-all duration-300"
-                onClick={() => {
-                  navigator.clipboard?.writeText?.(`create-vlang-app --template ${template.slug}`);
-                }}
-              >
-                Get Started
-              </Button>
-              <Button
-                size="lg"
-                variant="outline"
-                className="backdrop-blur-sm bg-background/30 border-primary/20 hover:bg-background/50 transition-all duration-300"
-                asChild
-              >
+                className="bg-gradient-to-r from-[#2E5E9E] to-[#0284C7] hover:opacity-95 glow text-white"
+              />
+              <Button size="lg" variant="outline" asChild>
                 <Link href="/extensions">Browse Extensions</Link>
               </Button>
             </div>
