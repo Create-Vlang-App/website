@@ -10,15 +10,15 @@ type FeaturedTemplateProps = Pick<Template, 'name' | 'slug' | 'description' | 't
 
 export function FeaturedTemplate({ name, slug, description, type: _, category, labels }: FeaturedTemplateProps) {
   return (
-    <Card className="flex flex-col h-full overflow-hidden border-primary/10 transition-all duration-300 group gradient-border-subtle hover-raise elevation-low hover:elevation-md bg-card/80 backdrop-blur">
+    <Card className="flex flex-col h-full overflow-hidden border-border transition-all duration-300 group gradient-border-subtle hover-raise elevation-low hover:elevation-md bg-card/90 backdrop-blur">
       <CardHeader className="pb-0">
         <div className="flex items-center gap-2 mb-2">
-          <div className="h-10 w-10 shrink-0 rounded-md bg-gradient-to-br from-primary/20 to-cyan-500/20 flex items-center justify-center group-hover:from-primary/40 group-hover:to-cyan-500/40 transition-all duration-300">
+          <div className="h-10 w-10 shrink-0 rounded-md bg-gradient-to-br from-primary/15 to-sky-500/20 flex items-center justify-center group-hover:from-primary/25 group-hover:to-sky-500/30 transition-all duration-300">
             <Package className="h-5 w-5 text-primary" />
           </div>
           <div className="text-xs font-medium text-muted-foreground truncate">{category}</div>
         </div>
-        <CardTitle className="text-xl leading-snug group-hover:text-transparent group-hover:bg-clip-text group-hover:bg-gradient-to-r group-hover:from-primary group-hover:to-cyan-500 transition-all duration-300">
+        <CardTitle className="text-xl leading-snug group-hover:text-primary transition-colors duration-200">
           {name}
         </CardTitle>
         <CardDescription className="line-clamp-3">{description}</CardDescription>
@@ -29,7 +29,7 @@ export function FeaturedTemplate({ name, slug, description, type: _, category, l
             <Badge
               key={label}
               variant="secondary"
-              className="text-xs bg-secondary/50 backdrop-blur-sm transition-all duration-300 hover:bg-primary/20"
+              className="text-xs bg-secondary/70 transition-colors duration-200 hover:bg-primary/15"
             >
               {label}
             </Badge>
@@ -44,12 +44,12 @@ export function FeaturedTemplate({ name, slug, description, type: _, category, l
       <CardFooter className="pt-0">
         <Button
           variant="ghost"
-          className="w-full justify-between group-hover:text-primary transition-all duration-300"
+          className="w-full justify-between group-hover:text-primary transition-colors duration-200"
           asChild
         >
           <Link href={`/templates/${slug}`}>
             View Template
-            <ArrowRight className="h-4 w-4 group-hover:translate-x-1 transition-transform duration-300" />
+            <ArrowRight className="h-4 w-4 group-hover:translate-x-1 transition-transform duration-200" />
           </Link>
         </Button>
       </CardFooter>

@@ -10,15 +10,16 @@ interface TemplateCardProps {
 }
 
 const categoryColors: Record<string, string> = {
-  web: 'border-l-violet-500',
-  cli: 'border-l-cyan-500',
-  library: 'border-l-fuchsia-500',
+  web: 'border-l-primary',
+  cli: 'border-l-sky-600',
+  library: 'border-l-indigo-500',
   systems: 'border-l-slate-500',
-  scientific: 'border-l-fuchsia-400',
-  reactive: 'border-l-violet-400',
-  ci: 'border-l-green-500',
-  containers: 'border-l-blue-500',
-  database: 'border-l-cyan-400',
+  scientific: 'border-l-amber-500',
+  'machine-learning': 'border-l-cyan-600',
+  reactive: 'border-l-blue-500',
+  ci: 'border-l-emerald-600',
+  containers: 'border-l-sky-500',
+  database: 'border-l-blue-600',
 };
 
 export function TemplateCard({ template }: TemplateCardProps) {
@@ -26,18 +27,18 @@ export function TemplateCard({ template }: TemplateCardProps) {
   return (
     <Card
       className={cn(
-        'flex flex-col h-full overflow-hidden border-primary/10 transition-all duration-300 cursor-pointer group gradient-border-subtle hover-raise bg-card/70 backdrop-blur-sm border-l-4',
+        'flex flex-col h-full overflow-hidden border-border transition-all duration-300 cursor-pointer group gradient-border-subtle hover-raise bg-card/90 backdrop-blur-sm border-l-4',
         accentColor,
       )}
     >
       <CardHeader className="pb-2">
         <div className="flex items-center gap-2 mb-2">
-          <div className="h-10 w-10 rounded-md bg-gradient-to-br from-primary/20 to-cyan-500/20 flex items-center justify-center group-hover:from-primary/40 group-hover:to-cyan-500/40 transition-all duration-300">
+          <div className="h-10 w-10 rounded-md bg-gradient-to-br from-primary/15 to-sky-500/20 flex items-center justify-center group-hover:from-primary/25 group-hover:to-sky-500/30 transition-all duration-300">
             <Package className="h-5 w-5 text-primary" />
           </div>
           <div className="text-xs font-medium text-muted-foreground">{template.category}</div>
         </div>
-        <CardTitle className="text-xl leading-snug group-hover:text-transparent group-hover:bg-clip-text group-hover:bg-gradient-to-r group-hover:from-primary group-hover:to-cyan-500 transition-all duration-300">
+        <CardTitle className="text-xl leading-snug group-hover:text-primary transition-colors duration-200">
           {template.name}
         </CardTitle>
         <CardDescription className="line-clamp-3">{template.description}</CardDescription>
@@ -48,7 +49,7 @@ export function TemplateCard({ template }: TemplateCardProps) {
             <Badge
               key={label}
               variant="secondary"
-              className="text-xs bg-secondary/50 backdrop-blur-sm transition-all duration-300 hover:bg-primary/20"
+              className="text-xs bg-secondary/70 transition-colors duration-200 hover:bg-primary/15"
             >
               {label}
             </Badge>

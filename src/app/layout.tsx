@@ -13,11 +13,12 @@ export const metadata: Metadata = {
     template: `%s | ${SITE_NAME}`,
   },
   description:
-    'One command. Any stack. Choose a template, add addons, and ship production-ready V web servers, CLIs, and libraries.',
+    'One command. Any V stack. Compose templates and addons for Vulpi desktop apps, veb servers, CLIs, libraries, and scientific starters.',
   keywords: [
     'v templates',
     'vlang starter',
     'create vlang app',
+    'vulpi desktop',
     'v web server',
     'v cli template',
     'vpm',
@@ -28,21 +29,22 @@ export const metadata: Metadata = {
   publisher: SITE_NAME,
   openGraph: {
     title: SITE_NAME,
-    description: 'One command. Any stack. Compose templates and addons into production-ready V apps.',
+    description:
+      'One command. Any V stack. Compose templates and extensions for Vulpi desktop apps, veb servers, CLIs, and libraries.',
     url: SITE_URL,
     siteName: SITE_NAME,
     images: [
       {
-        url: '/og-default.png', // raster fallback
+        url: '/og-default.png',
         width: 1200,
         height: 630,
-        alt: `${SITE_NAME} – Templates & Extensions`,
+        alt: `${SITE_NAME} – V Scaffolding CLI & Catalog`,
       },
       {
-        url: '/og-default.svg', // some platforms now support SVG (fallback above covers others)
+        url: '/og-default.svg',
         width: 1200,
         height: 630,
-        alt: `${SITE_NAME} – Templates & Extensions`,
+        alt: `${SITE_NAME} – V Scaffolding CLI & Catalog`,
         type: 'image/svg+xml',
       },
     ],
@@ -52,9 +54,8 @@ export const metadata: Metadata = {
   twitter: {
     card: 'summary_large_image',
     title: SITE_NAME,
-    description: 'Discover V templates and extensions to accelerate your development workflow.',
+    description: 'Compose V templates and extensions into Vulpi desktop, web, CLI, library, and scientific apps.',
     images: ['/og-default.png', '/og-default.svg'],
-    creator: '@',
   },
   alternates: {
     canonical: '/',
@@ -82,6 +83,7 @@ export const metadata: Metadata = {
   },
   manifest: '/site.webmanifest',
 };
+
 const inter = Inter({ subsets: ['latin'], display: 'swap', variable: '--font-sans' });
 const spaceGrotesk = Space_Grotesk({
   subsets: ['latin'],
@@ -93,13 +95,15 @@ const spaceGrotesk = Space_Grotesk({
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
   const catalog = await getTemplatesData();
   const stats = catalogStatsFrom(catalog);
+  const templateLinks = catalog.templates.map((t) => ({ name: t.name, slug: t.slug }));
+  const extensionLinks = catalog.extensions.map((e) => ({ name: e.name, slug: e.slug }));
 
   return (
-    <html lang="en" className="dark">
-      <body className={`${inter.variable} ${spaceGrotesk.variable} font-sans`}>
+    <html lang="en" className="dark" suppressHydrationWarning>
+      <body className={`${inter.variable} ${spaceGrotesk.variable} font-sans antialiased`}>
         <script
           type="application/ld+json"
-          // biome-ignore lint/security/noDangerouslySetInnerHtml: contenido controlado
+          // biome-ignore lint/security/noDangerouslySetInnerHtml: controlled JSON-LD payload
           dangerouslySetInnerHTML={{
             __html: jsonLdScript({
               '@context': 'https://schema.org',
@@ -107,7 +111,9 @@ export default async function RootLayout({ children }: { children: React.ReactNo
             }),
           }}
         />
-        <LayoutShell stats={stats}>{children}</LayoutShell>
+        <LayoutShell stats={stats} templates={templateLinks} extensions={extensionLinks}>
+          {children}
+        </LayoutShell>
       </body>
     </html>
   );

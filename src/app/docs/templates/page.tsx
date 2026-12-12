@@ -1,4 +1,15 @@
-import { ArrowLeft, ArrowRight, Globe, Layers, Package, Server, Settings, Terminal, Zap } from 'lucide-react';
+import {
+  AppWindow,
+  ArrowLeft,
+  ArrowRight,
+  Globe,
+  Layers,
+  Package,
+  Server,
+  Settings,
+  Terminal,
+  Zap,
+} from 'lucide-react';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 
@@ -19,9 +30,10 @@ export const metadata: Metadata = {
 };
 
 const typeIcons: Record<string, React.ReactNode> = {
+  vulpi: <AppWindow className="h-5 w-5 text-primary" />,
   'web-server': <Server className="h-5 w-5 text-primary" />,
   'cli-app': <Terminal className="h-5 w-5 text-primary" />,
-  library: <Package className="h-5 w-5 text-primary" />,
+  'library-starter': <Package className="h-5 w-5 text-primary" />,
   'systems-app': <Settings className="h-5 w-5 text-primary" />,
   'vsl-starter': <Zap className="h-5 w-5 text-primary" />,
   'vtl-starter': <Globe className="h-5 w-5 text-primary" />,
@@ -62,10 +74,14 @@ export default async function DocsTemplatesPage() {
             </div>
 
             <p>
-              Wave-1 templates include <code>web-server</code>, <code>cli-app</code>, <code>library-starter</code>, and{' '}
-              <code>systems-app</code>. Domain starters <code>vsl-starter</code> (scientific), <code>vtl-starter</code>{' '}
-              (ML/tensors), and <code>rxv-starter</code> (reactive) ship with real VPM dependencies. Compose vtl+vsl via
-              the <code>vtl-vsl-bridge</code> addon rather than a combined base template.
+              Core starters include <code>vulpi</code> (cross-platform desktop apps pinned to{' '}
+              <strong>Vulpi v0.14.0</strong> with native WebKitGTK/WKWebView/WebView2 and frontend presets{' '}
+              <code>vulpi-vite-ts</code>, <code>vulpi-react</code>, <code>vulpi-vue</code>, <code>vulpi-svelte</code>,
+              and <code>vulpi-storage-fs</code>), <code>web-server</code>, <code>cli-app</code>,{' '}
+              <code>library-starter</code>, and <code>systems-app</code>. Domain starters <code>vsl-starter</code>{' '}
+              (scientific), <code>vtl-starter</code> (ML/tensors), and <code>rxv-starter</code> (reactive) ship with
+              real VPM dependencies. Compose vtl+vsl via the <code>vtl-vsl-bridge</code> addon rather than a combined
+              base template.
             </p>
           </section>
 

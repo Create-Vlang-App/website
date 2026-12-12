@@ -134,9 +134,9 @@ graph TD
                     <strong>url</strong>: The URL to your template in the repository
                   </li>
                   <li>
-                    <strong>type</strong>: The type of template (e.g., &quot;fastapi-backend&quot;,
-                    &quot;django-backend&quot;, &quot;cli-app&quot;, &quot;celery-worker&quot;,
-                    &quot;uv-workspace&quot;)
+                    <strong>type</strong>: The type of template (e.g., <code>&quot;vulpi&quot;</code>,{' '}
+                    <code>&quot;web-server&quot;</code>, <code>&quot;cli-app&quot;</code>,{' '}
+                    <code>&quot;library-starter&quot;</code>, <code>&quot;vsl-starter&quot;</code>)
                   </li>
                   <li>
                     <strong>category</strong>: The category slug from the categories section
@@ -360,8 +360,8 @@ graph TD
                     <code>template/</code> overlay files consumed by the CLI.
                   </li>
                   <li>
-                    <strong>Add scripts or tasks:</strong> If your extension needs Makefile targets or documented{' '}
-                    <code>uv run</code> commands, include them in the extension README and any task runner config.
+                    <strong>Add Makefile or V test targets:</strong> If your extension adds developer workflows, include
+                    them in the extension README, Makefile, or CI workflow overlay.
                   </li>
                   <li>
                     <strong>Document your extension:</strong> Create a README.md that explains how to use your extension
@@ -371,17 +371,12 @@ graph TD
 
                 <div className="rounded-md bg-muted p-4 mt-4">
                   <pre className="text-sm overflow-x-auto">
-                    {`# Example extension overlay notes (conceptual)
-[project]
-dependencies = [
-  "httpx>=0.27",
-  "sqlalchemy>=2.0",
-]
-
-[dependency-groups]
-dev = [
-  "v test-cov>=5.0",
-]`}
+                    {`// Example v.mod dependency snippet inside template/v.mod
+Module {
+  name: '{{project_name}}'
+  version: '0.1.0'
+  dependencies: ['https://github.com/vulpi-apps/vulpi@v0.14.0']
+}`}
                   </pre>
                 </div>
               </div>
@@ -415,8 +410,8 @@ dev = [
 
                 <div className="rounded-md bg-muted p-4 mt-4">
                   <pre className="text-sm overflow-x-auto">
-                    {`// Example of specifying multiple compatible template types
-"type": ["fastapi-backend", "django-backend", "cli-app"]`}
+                    {`// Example of specifying compatible templates in templates.json
+"compatibleWith": ["web-server", "cli-app", "vulpi"]`}
                   </pre>
                 </div>
               </div>
@@ -476,10 +471,10 @@ dev = [
               <div className="rounded-lg border p-4">
                 <h3 className="text-lg font-semibold mb-2">Code Quality</h3>
                 <ul className="list-disc pl-6 space-y-2">
-                  <li>Include v fmt/vet and v test configuration where applicable</li>
-                  <li>Use type hints and optional mypy/pyright settings</li>
-                  <li>Add comprehensive docstrings where behavior is non-obvious</li>
-                  <li>Follow V and framework best practices (FastAPI, Django, Typer, Celery)</li>
+                  <li>Include v fmt -verify, v vet, and v test checks where applicable</li>
+                  <li>Follow V idioms: explicit error handling, clean module boundaries, zero global state</li>
+                  <li>Add doc comments on public functions, structs, and modules</li>
+                  <li>Use top-level V feature modules (e.g., health/, greet/) and *_test.v files</li>
                 </ul>
               </div>
 
@@ -487,11 +482,9 @@ dev = [
                 <h3 className="text-lg font-semibold mb-2">Documentation</h3>
                 <ul className="list-disc pl-6 space-y-2">
                   <li>Provide a detailed README.md</li>
-                  <li>Include usage examples</li>
-                  <li>
-                    Document available <code>uv run</code> commands and Makefile targets
-                  </li>
-                  <li>Explain any non-standard configurations</li>
+                  <li>Include usage examples and copy-paste CLI commands</li>
+                  <li>Document available Makefile targets and v run / v test commands</li>
+                  <li>Explain any non-standard configurations or addon incompatibilities</li>
                 </ul>
               </div>
 

@@ -43,6 +43,12 @@ const methods = [
     recommended: false,
   },
   {
+    id: 'aur',
+    label: 'AUR (Arch)',
+    icon: <Terminal className="h-4 w-4" />,
+    recommended: false,
+  },
+  {
     id: 'docker',
     label: 'Docker',
     icon: <Container className="h-4 w-4" />,
@@ -126,30 +132,48 @@ export default function InstallationPage() {
                 <CardContent className="space-y-5">
                   <div>
                     <p className="text-sm font-medium mb-2">curl:</p>
+                    <pre className="rounded-md bg-muted px-4 py-3 font-mono text-xs sm:text-sm overflow-x-auto mb-2">
+                      <code>curl -fsSL https://create-awesome-vlang-app.vercel.app/install.sh | sh</code>
+                    </pre>
                     <CopyButton
                       command="curl -fsSL https://create-awesome-vlang-app.vercel.app/install.sh | sh"
-                      className="w-full justify-start font-mono text-sm bg-muted rounded-md px-4 py-3"
+                      size="sm"
+                      variant="outline"
                     />
                   </div>
                   <div>
                     <p className="text-sm font-medium mb-2">wget:</p>
+                    <pre className="rounded-md bg-muted px-4 py-3 font-mono text-xs sm:text-sm overflow-x-auto mb-2">
+                      <code>wget -qO- https://create-awesome-vlang-app.vercel.app/install.sh | sh</code>
+                    </pre>
                     <CopyButton
                       command="wget -qO- https://create-awesome-vlang-app.vercel.app/install.sh | sh"
-                      className="w-full justify-start font-mono text-sm bg-muted rounded-md px-4 py-3"
+                      size="sm"
+                      variant="outline"
                     />
                   </div>
                   <div>
                     <p className="text-sm font-medium mb-2">Pin a version:</p>
+                    <pre className="rounded-md bg-muted px-4 py-3 font-mono text-xs sm:text-sm overflow-x-auto mb-2">
+                      <code>
+                        CVA_VERSION=0.2.4 curl -fsSL https://create-awesome-vlang-app.vercel.app/install.sh | sh
+                      </code>
+                    </pre>
                     <CopyButton
-                      command="CVA_VERSION=0.2.3 curl -fsSL https://create-awesome-vlang-app.vercel.app/install.sh | sh"
-                      className="w-full justify-start font-mono text-sm bg-muted rounded-md px-4 py-3"
+                      command="CVA_VERSION=0.2.4 curl -fsSL https://create-awesome-vlang-app.vercel.app/install.sh | sh"
+                      size="sm"
+                      variant="outline"
                     />
                   </div>
                   <div>
                     <p className="text-sm font-medium mb-2">Scaffold:</p>
+                    <pre className="rounded-md bg-muted px-4 py-3 font-mono text-xs sm:text-sm overflow-x-auto mb-2">
+                      <code>create-vlang-app my-app --template vulpi --addons vulpi-react</code>
+                    </pre>
                     <CopyButton
-                      command="create-vlang-app my-app --template web-server --addons github-setup"
-                      className="w-full justify-start font-mono text-sm bg-muted rounded-md px-4 py-3"
+                      command="create-vlang-app my-app --template vulpi --addons vulpi-react"
+                      size="sm"
+                      variant="outline"
                     />
                   </div>
                   <Alert>
@@ -190,7 +214,8 @@ export default function InstallationPage() {
                     <p className="text-sm font-medium mb-2">Install the CLI module:</p>
                     <CopyButton
                       command="v install create-vlang-app"
-                      className="w-full justify-start font-mono text-sm bg-muted rounded-md px-4 py-3"
+                      className="w-full justify-start font-mono text-sm bg-muted hover:bg-muted/80 text-foreground rounded-md px-4 py-3"
+                      variant="outline"
                     />
                   </div>
 
@@ -198,7 +223,8 @@ export default function InstallationPage() {
                     <p className="text-sm font-medium mb-2">Scaffold a project:</p>
                     <CopyButton
                       command="create-vlang-app my-app --template web-server"
-                      className="w-full justify-start font-mono text-sm bg-muted rounded-md px-4 py-3"
+                      className="w-full justify-start font-mono text-sm bg-muted hover:bg-muted/80 text-foreground rounded-md px-4 py-3"
+                      variant="outline"
                     />
                   </div>
                 </CardContent>
@@ -219,10 +245,11 @@ export default function InstallationPage() {
                 <CardContent className="space-y-4">
                   <CopyButton
                     command={`curl -fsSL -o create-vlang-app \\
-  "https://github.com/Create-Vlang-App/create-vlang-app/releases/download/create-vlang-app%400.2.3/create-vlang-app-linux-x86_64"
+  "https://github.com/Create-Vlang-App/create-vlang-app/releases/download/create-vlang-app%400.2.4/create-vlang-app-linux-x86_64"
 chmod +x create-vlang-app
 mv create-vlang-app ~/.local/bin/`}
-                    className="w-full justify-start font-mono text-sm bg-muted rounded-md px-4 py-3 whitespace-pre-wrap h-auto"
+                    className="w-full justify-start font-mono text-sm bg-muted hover:bg-muted/80 text-foreground rounded-md px-4 py-3 whitespace-pre-wrap h-auto"
+                    variant="outline"
                   />
                   <p className="text-sm text-muted-foreground">
                     All assets:{' '}
@@ -261,10 +288,43 @@ mv create-vlang-app ~/.local/bin/`}
                   </CardDescription>
                 </CardHeader>
                 <CardContent className="space-y-4">
+                  <pre className="rounded-md bg-muted px-4 py-3 font-mono text-xs sm:text-sm overflow-x-auto">
+                    <code>brew tap Create-Vlang-App/tap &amp;&amp; brew install create-vlang-app</code>
+                  </pre>
                   <CopyButton
                     command="brew tap Create-Vlang-App/tap && brew install create-vlang-app"
-                    className="w-full justify-start font-mono text-sm bg-muted rounded-md px-4 py-3"
+                    size="sm"
+                    variant="outline"
                   />
+                </CardContent>
+              </Card>
+            </TabsContent>
+
+            <TabsContent value="aur" className="mt-4 space-y-4">
+              <Card>
+                <CardHeader>
+                  <CardTitle className="flex items-center gap-2">
+                    <Terminal className="h-5 w-5 text-primary" />
+                    AUR (Arch Linux)
+                  </CardTitle>
+                  <CardDescription>
+                    Maintained in{' '}
+                    <a
+                      href="https://github.com/Create-Vlang-App/aur-package"
+                      className="text-primary hover:underline"
+                      target="_blank"
+                      rel="noreferrer"
+                    >
+                      Create-Vlang-App/aur-package
+                    </a>{' '}
+                    (prebuilt binary or source build).
+                  </CardDescription>
+                </CardHeader>
+                <CardContent className="space-y-4">
+                  <pre className="rounded-md bg-muted px-4 py-3 font-mono text-xs sm:text-sm overflow-x-auto">
+                    <code>paru -S create-awesome-vlang-app-bin</code>
+                  </pre>
+                  <CopyButton command="paru -S create-awesome-vlang-app-bin" size="sm" variant="outline" />
                 </CardContent>
               </Card>
             </TabsContent>
@@ -296,18 +356,16 @@ mv create-vlang-app ~/.local/bin/`}
 
         <section className="space-y-4">
           <h2 className="text-2xl font-bold tracking-tight">Verify the installation</h2>
-          <CopyButton
-            command="create-vlang-app --version"
-            className="w-full justify-start font-mono text-sm bg-muted rounded-md px-4 py-3"
-          />
-          <CopyButton
-            command="create-awesome-vlang-app --version"
-            className="w-full justify-start font-mono text-sm bg-muted rounded-md px-4 py-3"
-          />
-          <CopyButton
-            command="create-vlang-app --list-templates"
-            className="w-full justify-start font-mono text-sm bg-muted rounded-md px-4 py-3"
-          />
+          {[
+            'create-vlang-app --version',
+            'create-awesome-vlang-app --version',
+            'create-vlang-app --list-templates',
+          ].map((cmd) => (
+            <div key={cmd} className="flex flex-col sm:flex-row sm:items-center gap-2 rounded-md bg-muted p-3">
+              <code className="font-mono text-sm flex-1">{cmd}</code>
+              <CopyButton command={cmd} size="sm" variant="outline" />
+            </div>
+          ))}
         </section>
 
         <section className="space-y-4">

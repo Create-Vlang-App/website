@@ -1,4 +1,15 @@
-import { ArrowLeft, ArrowRight, Cloud, Code, Container, Database, Monitor, Terminal, Wrench } from 'lucide-react';
+import {
+  AppWindow,
+  ArrowLeft,
+  ArrowRight,
+  Cloud,
+  Code,
+  Container,
+  Database,
+  Monitor,
+  Terminal,
+  Wrench,
+} from 'lucide-react';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 
@@ -20,6 +31,12 @@ export const metadata: Metadata = {
 };
 
 const categories = [
+  {
+    name: 'Vulpi Desktop Presets',
+    description: 'Frontend framework presets and capability plugins for Vulpi v0.14.0 desktop starters.',
+    icon: <AppWindow className="h-5 w-5 text-primary" />,
+    examples: ['vulpi-vite-ts', 'vulpi-react', 'vulpi-vue', 'vulpi-svelte', 'vulpi-storage-fs'],
+  },
   {
     name: 'Containers',
     description: 'Docker images, Compose stacks, and Dev Containers for V toolchains.',

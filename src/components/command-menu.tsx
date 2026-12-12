@@ -5,7 +5,6 @@ import { BookOpen, FileIcon, Layers, Package, Rocket, X } from 'lucide-react';
 import { useRouter } from 'next/navigation';
 import * as React from 'react';
 import { usePerformanceMode } from '@/components/performance-provider';
-import { cn } from '@/lib/utils';
 
 interface CommandMenuProps {
   open: boolean;
@@ -46,14 +45,17 @@ export function CommandMenu({ open, onOpenChange, templates = [], extensions = [
     onOpenChange(false);
   };
 
+  if (!open) {
+    return null;
+  }
+
   return (
     <div
       ref={containerRef}
-      className={cn(
-        'fixed inset-0 z-[100] flex items-start justify-center px-4 pt-24 md:pt-40 pb-10 backdrop-blur-sm bg-background/40 transition-opacity',
-        open ? 'opacity-100 pointer-events-auto' : 'opacity-0 pointer-events-none',
-      )}
-      aria-hidden={!open}
+      className="fixed inset-0 z-[100] flex items-start justify-center px-4 pt-24 md:pt-40 pb-10 backdrop-blur-sm bg-background/40 transition-opacity"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Command menu"
     >
       <Command
         loop

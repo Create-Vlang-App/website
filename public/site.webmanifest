@@ -1,14 +1,24 @@
 {
   "name": "Create Vlang App",
   "short_name": "CVA",
-  "theme_color": "#0f172a",
-  "background_color": "#0f172a",
+  "theme_color": "#0F172A",
+  "background_color": "#0B1324",
   "display": "standalone",
   "icons": [
     {
       "src": "/favicon.svg",
       "sizes": "any",
       "type": "image/svg+xml"
+    },
+    {
+      "src": "/icon.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
     }
   ]
 }

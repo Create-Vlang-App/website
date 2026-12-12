@@ -80,12 +80,12 @@ export default function TemplateExtensionPage({
           </div>
           <div className="container px-4 md:px-6 relative z-10">
             <div className="mb-8 fade-in-up">
-              <Link href={`/templates/${template.slug}`}>
-                <Button variant="ghost" className="pl-0 hover:bg-background/20 transition-all duration-300">
+              <Button variant="ghost" className="pl-0 hover:bg-background/20 transition-all duration-300" asChild>
+                <Link href={`/templates/${template.slug}`}>
                   <ArrowLeft className="mr-2 h-4 w-4" />
                   Back to {template.name}
-                </Button>
-              </Link>
+                </Link>
+              </Button>
             </div>
 
             {!isExtensionCompatible && (
@@ -107,11 +107,11 @@ export default function TemplateExtensionPage({
                     </div>
                     <div className="mx-2 text-muted-foreground">+</div>
                     <div className="h-16 w-16 rounded-lg bg-gradient-to-br from-cyan-500/20 to-violet-500/20 flex items-center justify-center">
-                      <Puzzle className="h-6 w-6 text-cyan-500" />
+                      <Puzzle className="h-6 w-6 text-sky-700 dark:text-sky-400" />
                     </div>
                   </div>
                   <div>
-                    <h1 className="text-3xl font-bold tracking-tighter sm:text-4xl md:text-5xl bg-clip-text text-transparent bg-gradient-to-r from-primary via-cyan-500 to-violet-500 animate-gradient-text glow-text">
+                    <h1 className="text-3xl font-bold tracking-tighter sm:text-4xl md:text-5xl text-gradient-primary">
                       {template.name} + {extension.name}
                     </h1>
                     <p className="text-muted-foreground">
@@ -193,7 +193,7 @@ export default function TemplateExtensionPage({
 
                       <div className="bg-muted rounded-md p-4 font-mono text-sm overflow-x-auto shimmer">
                         <p>
-                          <span className="text-green-500">$ create-vlang-app</span>{' '}
+                          <span className="text-emerald-700 dark:text-emerald-400">$ create-vlang-app</span>{' '}
                           <span className="break-all">--template {template.slug}</span>{' '}
                           <span className="break-all">--addons {extension.slug}</span>
                         </p>
@@ -223,7 +223,7 @@ export default function TemplateExtensionPage({
                         <Card className="bg-background/50 backdrop-blur-sm border-primary/10">
                           <CardHeader className="pb-2">
                             <CardTitle className="text-lg flex items-center">
-                              <Check className="h-5 w-5 mr-2 text-green-500" />
+                              <Check className="h-5 w-5 mr-2 text-emerald-700 dark:text-emerald-400" />
                               Perfect Integration
                             </CardTitle>
                           </CardHeader>
@@ -238,7 +238,7 @@ export default function TemplateExtensionPage({
                         <Card className="bg-background/50 backdrop-blur-sm border-primary/10">
                           <CardHeader className="pb-2">
                             <CardTitle className="text-lg flex items-center">
-                              <Check className="h-5 w-5 mr-2 text-green-500" />
+                              <Check className="h-5 w-5 mr-2 text-emerald-700 dark:text-emerald-400" />
                               Enhanced Productivity
                             </CardTitle>
                           </CardHeader>
@@ -253,7 +253,7 @@ export default function TemplateExtensionPage({
                         <Card className="bg-background/50 backdrop-blur-sm border-primary/10">
                           <CardHeader className="pb-2">
                             <CardTitle className="text-lg flex items-center">
-                              <Check className="h-5 w-5 mr-2 text-green-500" />
+                              <Check className="h-5 w-5 mr-2 text-emerald-700 dark:text-emerald-400" />
                               Best Practices
                             </CardTitle>
                           </CardHeader>
@@ -267,7 +267,7 @@ export default function TemplateExtensionPage({
                         <Card className="bg-background/50 backdrop-blur-sm border-primary/10">
                           <CardHeader className="pb-2">
                             <CardTitle className="text-lg flex items-center">
-                              <Check className="h-5 w-5 mr-2 text-green-500" />
+                              <Check className="h-5 w-5 mr-2 text-emerald-700 dark:text-emerald-400" />
                               Community Support
                             </CardTitle>
                           </CardHeader>
@@ -292,7 +292,7 @@ export default function TemplateExtensionPage({
                   <CardContent>
                     <div className="bg-muted rounded-md p-4 font-mono text-sm overflow-x-auto mb-4">
                       <p>
-                        <span className="text-green-500">$ create-vlang-app</span>{' '}
+                        <span className="text-emerald-700 dark:text-emerald-400">$ create-vlang-app</span>{' '}
                         <span className="break-all">--template {template.slug}</span>{' '}
                         <span className="break-all">--addons {extension.slug}</span>
                       </p>
@@ -343,7 +343,9 @@ export default function TemplateExtensionPage({
                     <Separator />
                     <div className="flex justify-between">
                       <span className="text-muted-foreground">Compatibility</span>
-                      <span className={`font-medium ${isExtensionCompatible ? 'text-green-500' : 'text-yellow-500'}`}>
+                      <span
+                        className={`font-medium ${isExtensionCompatible ? 'text-emerald-700 dark:text-emerald-400' : 'text-yellow-500'}`}
+                      >
                         {isExtensionCompatible ? 'Fully Compatible' : 'Check Documentation'}
                       </span>
                     </div>
@@ -356,25 +358,25 @@ export default function TemplateExtensionPage({
                   </CardHeader>
                   <CardContent className="space-y-2">
                     <div className="flex items-center">
-                      <Check className="h-5 w-5 mr-2 text-green-500" />
+                      <Check className="h-5 w-5 mr-2 text-emerald-700 dark:text-emerald-400" />
                       <span>
                         A {template.type} project with {template.name}
                       </span>
                     </div>
                     <div className="flex items-center">
-                      <Check className="h-5 w-5 mr-2 text-green-500" />
+                      <Check className="h-5 w-5 mr-2 text-emerald-700 dark:text-emerald-400" />
                       <span>Enhanced with {extension.name} functionality</span>
                     </div>
                     <div className="flex items-center">
-                      <Check className="h-5 w-5 mr-2 text-green-500" />
+                      <Check className="h-5 w-5 mr-2 text-emerald-700 dark:text-emerald-400" />
                       <span>Pre-configured settings and dependencies</span>
                     </div>
                     <div className="flex items-center">
-                      <Check className="h-5 w-5 mr-2 text-green-500" />
+                      <Check className="h-5 w-5 mr-2 text-emerald-700 dark:text-emerald-400" />
                       <span>Ready-to-use development environment</span>
                     </div>
                     <div className="flex items-center">
-                      <Check className="h-5 w-5 mr-2 text-green-500" />
+                      <Check className="h-5 w-5 mr-2 text-emerald-700 dark:text-emerald-400" />
                       <span>Best practices for {template.type} development</span>
                     </div>
                   </CardContent>

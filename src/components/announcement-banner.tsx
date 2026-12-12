@@ -11,9 +11,9 @@ const bannerVariants = cva(
   {
     variants: {
       variant: {
-        gradient: 'bg-gradient-to-r from-amber-600 via-amber-500 to-teal-600 text-white',
-        subtle: 'bg-[hsl(var(--background))] border-b border-border/60 text-foreground/90 dark:text-foreground/80',
-        accent: 'bg-[hsl(var(--primary)/0.15)] text-foreground',
+        gradient: 'bg-gradient-to-r from-[#1E3A6D] via-[#2B5496] to-[#0369A1] text-white',
+        subtle: 'bg-[hsl(var(--background))] border-b border-border/60 text-foreground/90',
+        accent: 'bg-[hsl(var(--primary)/0.14)] text-foreground',
       },
       size: {
         sm: 'py-2 text-xs md:text-sm',
@@ -33,22 +33,27 @@ export interface AnnouncementBannerProps extends VariantProps<typeof bannerVaria
   ctaLabel?: string;
   ctaExternal?: boolean;
   className?: string;
-  dismissible?: boolean; // future enhancement
+  dismissible?: boolean;
 }
 
 export function AnnouncementBanner({
-  icon = <Sparkles className="h-5 w-5 shrink-0 text-yellow-300" />,
+  icon = <Sparkles className="h-4 w-4 shrink-0 text-amber-300" />,
   label = 'NEW',
   message,
   ctaHref,
   ctaLabel = 'Learn more',
   ctaExternal = false,
   className,
-  variant,
+  variant = 'gradient',
   size,
 }: AnnouncementBannerProps) {
-  const ctaClassName =
-    'inline-flex shrink-0 items-center gap-1 underline underline-offset-4 decoration-white/40 hover:decoration-white transition-colors group';
+  const isLightSurface = variant === 'subtle' || variant === 'accent';
+  const ctaClassName = cn(
+    'inline-flex shrink-0 items-center gap-1 underline underline-offset-4 transition-colors group font-semibold',
+    isLightSurface
+      ? 'decoration-primary/50 hover:decoration-primary text-primary'
+      : 'decoration-sky-200/70 hover:decoration-white text-white',
+  );
   const ctaArrow = (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -70,16 +75,20 @@ export function AnnouncementBanner({
     <div className={cn(bannerVariants({ variant, size }), className)}>
       <div className="absolute inset-0 pointer-events-none select-none overflow-hidden" aria-hidden>
         {variant === 'gradient' && (
-          <>
-            <div className="absolute inset-0 bg-[url('/grid.svg')] bg-center opacity-40 [mask-image:linear-gradient(180deg,white,rgba(255,255,255,0))]" />
-            <div className="absolute inset-0 bg-gradient-to-r from-amber-500/20 via-amber-400/15 to-teal-500/20 animate-gradient-text" />
-          </>
+          <div className="absolute inset-0 bg-grid-white opacity-30 [mask-image:linear-gradient(180deg,white,rgba(255,255,255,0))]" />
         )}
       </div>
-      <div className="relative z-10 flex max-w-6xl flex-wrap items-center justify-center gap-x-2 gap-y-2 text-center sm:text-left">
+      <div className="relative z-10 flex max-w-6xl flex-wrap items-center justify-center gap-x-2.5 gap-y-2 text-center sm:text-left">
         {icon}
         {label && (
-          <span className="shrink-0 font-semibold bg-gradient-to-r from-yellow-300 to-yellow-100 bg-clip-text text-transparent tracking-wide">
+          <span
+            className={cn(
+              'shrink-0 rounded-full px-2 py-0.5 text-xs font-bold tracking-wide',
+              isLightSurface
+                ? 'bg-primary/15 text-primary'
+                : 'bg-amber-400/20 text-amber-200 border border-amber-300/30',
+            )}
+          >
             {label}
           </span>
         )}

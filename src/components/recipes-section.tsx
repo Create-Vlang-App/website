@@ -1,4 +1,4 @@
-import { ArrowRight, Layers, Server, Sparkles, Workflow } from 'lucide-react';
+import { AppWindow, ArrowRight, Beaker, Server, Terminal } from 'lucide-react';
 import Link from 'next/link';
 import type { ElementType } from 'react';
 import { CopyButton } from '@/components/copy-button';
@@ -22,10 +22,25 @@ interface Recipe {
 
 const recipes: Recipe[] = [
   {
-    title: 'Web server',
-    description: 'vweb/veb HTTP starter with Docker and GitHub Actions via setup-v.',
+    title: 'Vulpi desktop + React',
+    description: 'Cross-platform desktop starter pinned to Vulpi v0.14.0 with React 19 + Vite + storage/fs plugins.',
+    icon: AppWindow,
+    labels: ['Vulpi v0.14.0', 'React 19', 'Vite + TS', 'Typed IPC'],
+    command: {
+      base: 'create-vlang-app my-desktop ',
+      templateFlag: '--template',
+      templateValue: ' vulpi ',
+      addonsFlag: '--addons',
+      addonsValue: ' vulpi-react vulpi-storage-fs',
+    },
+    rawCommand: 'create-vlang-app my-desktop --template vulpi --addons vulpi-react vulpi-storage-fs --no-interactive',
+    href: '/templates/vulpi',
+  },
+  {
+    title: 'Web server (veb)',
+    description: 'Production-oriented veb HTTP starter with Docker packaging and GitHub Actions via setup-v.',
     icon: Server,
-    labels: ['vweb', 'Docker', 'GitHub Actions', 'VPM'],
+    labels: ['veb', 'Docker', 'GitHub Actions', 'VPM'],
     command: {
       base: 'create-vlang-app my-api ',
       templateFlag: '--template',
@@ -33,14 +48,13 @@ const recipes: Recipe[] = [
       addonsFlag: '--addons',
       addonsValue: ' v-docker github-setup',
     },
-    rawCommand:
-      'create-vlang-app my-api --template web-server --addons v-docker github-setup --no-interactive',
+    rawCommand: 'create-vlang-app my-api --template web-server --addons v-docker github-setup --no-interactive',
     href: '/templates/web-server',
   },
   {
     title: 'CLI tool',
-    description: 'flag/cli starter with fmt/vet hooks and Dev Container extension.',
-    icon: Layers,
+    description: 'Operator-friendly flag/cli starter with Dev Container environment and setup-v CI.',
+    icon: Terminal,
     labels: ['CLI', 'flag', 'v fmt', 'Dev Container'],
     command: {
       base: 'create-vlang-app my-cli ',
@@ -54,47 +68,30 @@ const recipes: Recipe[] = [
     href: '/templates/cli-app',
   },
   {
-    title: 'Library module',
-    description: 'Publishable v.mod library with docs, examples, and v test harness.',
-    icon: Workflow,
-    labels: ['Library', 'v.mod', 'v test', 'VPM'],
+    title: 'Scientific computing (vsl)',
+    description: 'Numerics and linear algebra starter backed by vlang-science/vsl with plotting helpers.',
+    icon: Beaker,
+    labels: ['vsl', 'Plotting', 'v test', 'VPM'],
     command: {
-      base: 'create-vlang-app my-lib ',
+      base: 'create-vlang-app my-lab ',
       templateFlag: '--template',
-      templateValue: ' library-starter ',
+      templateValue: ' vsl-starter ',
       addonsFlag: '--addons',
-      addonsValue: ' github-setup v-fmt-vet',
+      addonsValue: ' vsl-plotting github-setup',
     },
-    rawCommand:
-      'create-vlang-app my-lib --template library-starter --addons github-setup v-fmt-vet --no-interactive',
-    href: '/templates/library-starter',
-  },
-  {
-    title: 'Systems app',
-    description: 'Low-level V starter with optional Docker and CI overlays.',
-    icon: Sparkles,
-    labels: ['Systems', 'Performance', 'Docker', 'Native'],
-    command: {
-      base: 'create-vlang-app my-sys ',
-      templateFlag: '--template',
-      templateValue: ' systems-app ',
-      addonsFlag: '--addons',
-      addonsValue: ' v-docker github-setup',
-    },
-    rawCommand:
-      'create-vlang-app my-sys --template systems-app --addons v-docker github-setup --no-interactive',
-    href: '/templates/systems-app',
+    rawCommand: 'create-vlang-app my-lab --template vsl-starter --addons vsl-plotting github-setup --no-interactive',
+    href: '/templates/vsl-starter',
   },
 ];
 
 export function RecipesSection() {
   return (
-    <section className="w-full py-12 md:py-24 lg:py-32 relative overflow-hidden">
+    <section className="w-full py-12 md:py-24 lg:py-28 relative overflow-hidden">
       <div className="container px-4 md:px-6 relative z-10">
         <div className="flex flex-col items-center justify-center space-y-4 text-center mb-12">
           <div className="space-y-2">
-            <div className="inline-block rounded-lg bg-muted px-3 py-1 text-sm">Popular recipes</div>
-            <h2 className="text-3xl font-bold tracking-tighter sm:text-5xl bg-clip-text text-transparent bg-gradient-to-r from-primary to-violet-500">
+            <div className="inline-block rounded-lg bg-muted px-3 py-1 text-sm font-medium">Popular recipes</div>
+            <h2 className="text-3xl font-bold tracking-tighter sm:text-5xl text-gradient-primary">
               Choose a path. Ship faster.
             </h2>
             <p className="max-w-[900px] text-muted-foreground md:text-xl/relaxed">
@@ -103,17 +100,17 @@ export function RecipesSection() {
           </div>
         </div>
 
-        <div className="mx-auto max-w-5xl divide-y divide-border/40">
+        <div className="mx-auto max-w-5xl divide-y divide-border/60">
           {recipes.map((recipe, index) => {
             const Icon = recipe.icon;
             return (
               <div
                 key={recipe.title}
-                className={`flex flex-col md:flex-row md:items-center gap-6 py-8 px-4 rounded-lg ${index % 2 === 1 ? 'bg-muted/20' : 'bg-transparent'}`}
+                className={`flex flex-col md:flex-row md:items-center gap-6 py-8 px-4 rounded-lg ${index % 2 === 1 ? 'bg-muted/30' : 'bg-transparent'}`}
               >
                 <div className="flex-1 space-y-3 min-w-0">
                   <div className="flex items-center gap-3">
-                    <div className="h-10 w-10 shrink-0 rounded-md bg-gradient-to-br from-violet-500/20 to-cyan-600/20 flex items-center justify-center">
+                    <div className="h-10 w-10 shrink-0 rounded-md bg-gradient-to-br from-primary/15 to-sky-500/20 flex items-center justify-center">
                       <Icon className="h-5 w-5 text-primary" />
                     </div>
                     <div>
@@ -125,7 +122,7 @@ export function RecipesSection() {
                     {recipe.labels.map((label) => (
                       <span
                         key={label}
-                        className="inline-block rounded-full border border-border/60 bg-muted/60 px-2.5 py-0.5 text-xs text-muted-foreground"
+                        className="inline-block rounded-full border border-border bg-muted/70 px-2.5 py-0.5 text-xs text-foreground/80"
                       >
                         {label}
                       </span>
@@ -134,13 +131,13 @@ export function RecipesSection() {
                 </div>
 
                 <div className="flex-1 space-y-3 min-w-0">
-                  <div className="rounded-lg bg-card/60 border border-border/50 p-3 font-mono text-xs overflow-x-auto">
+                  <div className="rounded-lg bg-card border border-border p-3 font-mono text-xs overflow-x-auto">
                     <span className="text-muted-foreground">{recipe.command.base}</span>
-                    <span className="text-primary font-medium">{recipe.command.templateFlag}</span>
+                    <span className="text-primary font-semibold">{recipe.command.templateFlag}</span>
                     <span className="text-foreground">{recipe.command.templateValue}</span>
                     {recipe.command.addonsFlag && (
                       <>
-                        <span className="text-[hsl(var(--brand-teal))] font-medium">{recipe.command.addonsFlag}</span>
+                        <span className="text-[hsl(var(--brand-teal))] font-semibold">{recipe.command.addonsFlag}</span>
                         <span className="text-foreground">{recipe.command.addonsValue}</span>
                       </>
                     )}
