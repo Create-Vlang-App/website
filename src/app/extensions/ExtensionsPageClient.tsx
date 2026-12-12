@@ -32,7 +32,11 @@ export function ExtensionsPageClient() {
       const data = await getTemplatesData();
       setExtensions(data.extensions);
       const types = Array.from(
-        new Set(data.extensions.flatMap((ext) => (Array.isArray(ext.type) ? ext.type : [ext.type]))),
+        new Set(
+          data.extensions
+            .flatMap((ext) => (Array.isArray(ext.type) ? ext.type : [ext.type]))
+            .filter((type) => type !== 'all'),
+        ),
       );
       setTemplateTypes(types);
       const categories = [...new Set(data.extensions.map((e) => e.category))].sort();
@@ -49,7 +53,9 @@ export function ExtensionsPageClient() {
       filtered = filtered.filter((extension) => extension.category === selectedCategory);
     } else if (typeParam && typeParam !== 'all') {
       filtered = filtered.filter((extension) =>
-        Array.isArray(extension.type) ? extension.type.includes(typeParam) : extension.type === typeParam,
+        Array.isArray(extension.type)
+          ? extension.type.includes(typeParam) || extension.type.includes('all')
+          : extension.type === typeParam || extension.type === 'all',
       );
     }
     if (searchQuery.trim()) {

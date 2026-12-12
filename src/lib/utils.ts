@@ -26,9 +26,9 @@ export function validateExtension(data: unknown): Extension | null {
 // Validate compatibility between template and extension
 export function isCompatible(template: Template, extension: Extension): boolean {
   if (Array.isArray(extension.type)) {
-    return extension.type.includes(template.type);
+    return extension.type.includes(template.type) || extension.type.includes('all');
   }
-  return extension.type === template.type;
+  return extension.type === template.type || extension.type === 'all';
 }
 
 export function cn(...inputs: ClassValue[]) {

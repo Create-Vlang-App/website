@@ -75,4 +75,10 @@ describe('isCompatible', () => {
     const extension = { type: 'cli-app' } as Extension;
     expect(isCompatible(template, extension)).toBe(false);
   });
+
+  it('should return true when extension type is all', () => {
+    const template = { type: 'vulpi' } as Template;
+    const extension = { type: 'all' } as Extension;
+    expect(isCompatible(template, extension)).toBe(true);
+  });
 });
